@@ -103,7 +103,11 @@ header.site .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:
 .pole:nth-child(1){background:var(--sky)}
 .pole:nth-child(2){background:var(--orange);box-shadow:.4rem .4rem 0 var(--sky)}
 .pole:nth-child(3){background:#190C43;color:#fffdeb;box-shadow:.4rem .4rem 0 var(--orange)}
-.pole h3{margin-bottom:.85rem}
+.pole h2{
+  font-size:1.7rem;
+  line-height:var(--u);
+  margin:0 0 .85rem;
+}
 .pole p{font-size:1rem;line-height:1.45;margin:0 0 1rem;letter-spacing:-.015em}
 .pole a{font-weight:600}
 .two{display:grid;gap:var(--u)}
@@ -435,17 +439,17 @@ body:has(#contact.view.on) #sansh-paper-plane{opacity:1;visibility:visible}
 
   <div class="poles">
     <article class="pole">
-      <h3>Écrivain public</h3>
+      <h2>Écrivain public</h2>
       <p>Récits de vie, mémoires, lettres et écrits intimes, projets d’écriture.</p>
       <a href="#ecrivain-public">En savoir plus</a>
     </article>
     <article class="pole">
-      <h3>Administratif et numérique</h3>
+      <h2>Administratif et numérique</h2>
       <p>Impôts, courriers, comptes en ligne : on les fait ensemble, pas à pas.</p>
       <a href="#numerique">En savoir plus</a>
     </article>
     <article class="pole">
-      <h3>Ateliers d’écriture</h3>
+      <h2>Ateliers d’écriture</h2>
       <p>Pour des groupes, en structure ou en cadre privé.</p>
       <a href="#ateliers">En savoir plus</a>
     </article>
