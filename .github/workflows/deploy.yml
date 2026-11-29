@@ -10,33 +10,69 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: sansh-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Recuperer le site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Installer le client SFTP
-        run: sudo apt-get update && sudo apt-get install -y sshpass
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sshpass
 
       - name: Enregistrer l'empreinte du serveur OVH
         env:
           OVH_HOST_KEY: ${{ secrets.OVH_SFTP_HOST_KEY }}
         run: |
           mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
           printf '%s\n' "$OVH_HOST_KEY" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
-      - name: Publier index.html
+      - name: Preparer les fichiers du site
+        run: |
+          mkdir -p publication
+
+          for file in index.html .htaccess robots.txt sitemap.xml; do
+            test -s "$file"
+            cp "$file" publication/
+          done
+
+          for dir in assets ecrivain-public aide-administrative-numerique ateliers-ecriture prestations contact mentions-legales; do
+            if [ -d "$dir" ]; then
+              cp -R "$dir" publication/
+            fi
+          done
+
+          find publication -type f
+
+      - name: Publier SANSH sur OVH
         env:
           SSHPASS: ${{ secrets.OVH_SFTP_PASSWORD }}
         run: |
           sshpass -e sftp \
             -o StrictHostKeyChecking=yes \
+            -o BatchMode=no \
             -P 22 \
+            -b - \
             sanshfp@ftp.cluster129.hosting.ovh.net <<'EOF'
-          put index.html /home/sanshfp/www/index.html
+          cd /home/sanshfp/www
+          put -r publication/*
+          put publication/.htaccess
           bye
           EOF
+
+      - name: Verifier le site en ligne
+        run: |
+          curl --fail --silent --show-error https://sansh.fr/ > /dev/null
+          curl --fail --silent --show-error https://sansh.fr/robots.txt > /dev/null
+          curl --fail --silent --show-error https://sansh.fr/sitemap.xml > /dev/null
+          echo "SANSH est accessible."
