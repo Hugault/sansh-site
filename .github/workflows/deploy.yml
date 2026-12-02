@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -52,7 +53,7 @@ jobs:
             fi
           done
 
-          for dir in ecrivain-public aide-administrative-numerique ateliers-ecriture prestations contact recits-de-vie ugo-ney; do
+          for dir in ecrivain-public aide-administrative-numerique ateliers-ecriture prestations contact recits-de-vie ugo-ney mentions-legales; do
             test -s "publication/$dir/index.html" || exit 1
           done
 
@@ -79,7 +80,7 @@ jobs:
           curl --fail --silent --show-error https://sansh.fr/ > /dev/null
           curl --fail --silent --show-error https://sansh.fr/robots.txt > /dev/null
           curl --fail --silent --show-error https://sansh.fr/sitemap.xml > /dev/null
-          for page in prestations ecrivain-public recits-de-vie aide-administrative-numerique ateliers-ecriture ugo-ney contact; do
+          for page in prestations ecrivain-public recits-de-vie aide-administrative-numerique ateliers-ecriture ugo-ney contact mentions-legales; do
             curl --fail --silent --show-error "https:""//sansh.fr/$page/" > /dev/null || exit 1
             echo "OK : $page"
           done
