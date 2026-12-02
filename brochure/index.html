@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feuilleter la brochure SANSH | Écriture et accompagnement</title>
+<meta name="description" content="Découvrez la brochure SANSH et feuilletez les prestations d’écriture, d’aide administrative et d’accompagnement numérique.">
+<link rel="preload" href="/assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/CourierPrime-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="canonical" href="https://sansh.fr/brochure/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SANSH">
+<meta property="og:title" content="Feuilleter la brochure SANSH | Écriture et accompagnement">
+<meta property="og:description" content="Découvrez la brochure SANSH et feuilletez les prestations d’écriture, d’aide administrative et d’accompagnement numérique.">
+<meta property="og:url" content="https://sansh.fr/brochure/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://sansh.fr/assets/sansh-presentation.png">
+<meta property="og:image:alt" content="SANSH – Solutions d’écriture">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon.png" sizes="192x192">
+  <meta name="robots" content="max-image-preview:large">
+</head>
+<body>
+<header class="site">
+  <div id="sansh-secret-wall" aria-hidden="true"><svg id="sansh-secret-crack" viewBox="0 0 92 90" preserveAspectRatio="none"><path d="M47 0 L39 15 L53 25 L38 41 L52 53 L40 69 L48 90 M47 0 L58 13 L51 25 M38 41 L25 48 M52 53 L67 64" fill="none" stroke="#FF6200" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+  <div class="wrap">
+    <a class="logo" href="/">SANSH</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/prestations/">Ce que je propose</a>
+      <a href="/ecrivain-public/">Écrivain public</a>
+      <a href="/recits-de-vie/">Récits de vie</a>
+      <a href="/aide-administrative-numerique/">Démarches et numérique</a>
+      <a href="/ateliers-ecriture/">Ateliers d’écriture</a>
+      <a href="/ugo-ney/">À propos</a>
+      <a href="/contact/">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+<section class="view on" id="brochure-sansh">
+  <h1>La brochure SANSH</h1>
+  <p>Un petit tour d'horizon de mes prestations ?
+     Ouvrez la brochure et laissez-vous guider.</p>
+
+  <div class="sansh-book-area">
+    <div id="sansh-book" aria-label="Brochure SANSH à feuilleter"></div>
+  </div>
+
+  <div class="sansh-book-controls">
+    <button type="button" id="sansh-book-prev">← Précédent</button>
+    <span id="sansh-book-status" role="status" aria-live="polite">
+      Couverture
+    </span>
+    <button type="button" id="sansh-book-next">Suivant →</button>
+  </div>
+
+  
+
+  <div class="actions">
+    <a class="btn" href="/prestations/">
+      Découvrir les prestations
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>NEY Ugo</p>
+    <p>EI SANSH</p>
+    <p>SIRET n° 109 641 274 00013</p>
+    <p><a href="/mentions-legales/" style="color:inherit;text-decoration:underline;">Mentions légales</a></p>
+  </div>
+</footer>
+
+
+
+<!-- Petit avion bleu dessiné à main levée, dans l'esprit des bonhommes SANSH. -->
+<svg id="sansh-paper-plane" viewBox="0 0 64 56" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#397FCE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 23 Q24 15 59 5 Q49 26 38 51 Q34 43 28 34 Q16 28 5 23 Z"/>
+    <path d="M28 34 Q41 19 59 5"/>
+    <path d="M28 34 Q33 41 38 51"/>
+  </g>
+</svg>
+
+<!-- Petit bonhomme dessiné à main levée, indépendant de la mise en page. -->
+<svg id="sansh-runner" viewBox="0 0 52 72" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <g class="runner-flip"><g class="runner-bob" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 8 C18 8 15 13 16 19 C17 25 22 28 27 26 C33 24 35 19 33 14 C31 9 28 8 24 8 Z"/>
+    <path d="M25 27 Q24 35 26 47"/>
+    <path class="runner-arm-left" d="M25 32 Q17 36 11 29"/>
+    <path class="runner-arm-right" d="M25 32 Q34 29 39 37"/>
+    <path class="runner-leg-left" d="M26 47 Q19 54 12 59"/>
+    <path class="runner-leg-right" d="M26 47 Q33 54 41 59"/>
+  </g></g>
+</svg>
+
+<script src="/assets/js/page-flip.js" defer></script>
+<script src="/assets/js/brochure.js" defer></script>
+<script src="/assets/js/script.js" defer></script>
+</body>
+</html>
