@@ -59,6 +59,30 @@ jobs:
 
           find publication -type f
 
+      - name: Versionner les ressources statiques
+        run: |
+          python3 <<'EOF'
+          from pathlib import Path
+          import hashlib
+
+          root = Path("publication")
+
+          for asset in ["assets/css/style.css", "assets/js/script.js"]:
+              version = hashlib.sha256(
+                  (root / asset).read_bytes()
+              ).hexdigest()[:12]
+
+              for page in root.rglob("*.html"):
+                  content = page.read_text()
+                  content = content.replace(
+                      '/' + asset + '"',
+                      '/' + asset + '?v=' + version + '"'
+                  )
+                  page.write_text(content)
+
+              print(asset, version)
+          EOF
+
       - name: Publier SANSH sur OVH
         env:
           SSHPASS: ${{ secrets.OVH_SFTP_PASSWORD }}
