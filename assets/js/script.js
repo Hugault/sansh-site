@@ -1,3 +1,20 @@
+/* Compatibilite des anciennes adresses SANSH */
+(function(){
+  if(location.pathname !== "/") return;
+  var redirects = {
+    "#accueil": "/",
+    "#propositions": "/prestations/",
+    "#ecrivain-public": "/ecrivain-public/",
+    "#numerique": "/aide-administrative-numerique/",
+    "#ateliers": "/ateliers-ecriture/",
+    "#contact": "/contact/"
+  };
+  var target = redirects[location.hash];
+  if(typeof target === "string"){
+    location.replace(target + location.search);
+  }
+})();
+
 (function(){
   var ids=["accueil","propositions","ecrivain-public","numerique","ateliers","contact"];
   function show(){
