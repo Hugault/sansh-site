@@ -1,15 +1,17 @@
 (function(){
   var ids=["accueil","propositions","ecrivain-public","numerique","ateliers","contact"];
   function show(){
-    var h=(location.hash||"").replace("#","");
-    if(ids.indexOf(h)<0)h="accueil";
+   var views=document.querySelectorAll("main .view");
+var standalone=views.length===1;
+var h=standalone ? views[0].id : (location.hash||"").replace("#","");
+if(!standalone && ids.indexOf(h)<0)h="accueil";
     ids.forEach(function(id){
       var el=document.getElementById(id);
       if(el)el.classList.toggle("on",id===h);
     });
     var links=document.querySelectorAll("nav a");
     for(var i=0;i<links.length;i++){
-      if(links[i].getAttribute("href")==="#"+h)links[i].setAttribute("aria-current","page");
+     if(standalone ? links[i].getAttribute("href")===location.pathname : links[i].getAttribute("href")==="#"+h)links[i].setAttribute("aria-current","page");
       else links[i].removeAttribute("aria-current");
     }
     window.scrollTo(0,0);
