@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Écrivain public et aide à la rédaction à Luchon et à distance | SANSH</title>
-<meta name="description" content="Besoin d’aide pour écrire une lettre, raconter votre histoire ou rédiger vos mémoires ? SANSH vous accompagne à Luchon, dans les Pyrénées et à distance.">
+<title>Écrivain public – Aide à la rédaction de lettres et courriers | SANSH</title>
+<meta name="description" content="Besoin d’aide pour rédiger une lettre, un courrier administratif ou un écrit personnel ? SANSH vous accompagne à Luchon et à distance partout en France.">
 <link rel="preload" href="/assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/CourierPrime-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="canonical" href="https://sansh.fr/ecrivain-public/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SANSH">
-<meta property="og:title" content="Écrivain public et aide à la rédaction | SANSH">
-<meta property="og:description" content="Aide à la rédaction de lettres, récits de vie et mémoires. À Luchon, dans les Pyrénées et à distance.">
+<meta property="og:title" content="Écrivain public – Aide à la rédaction de lettres et courriers | SANSH">
+<meta property="og:description" content="Besoin d’aide pour rédiger une lettre, un courrier administratif ou un écrit personnel ? SANSH vous accompagne à Luchon et à distance partout en France.">
 <meta property="og:url" content="https://sansh.fr/ecrivain-public/">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://sansh.fr/assets/sansh-presentation.png">
@@ -26,7 +26,10 @@
       "@id": "https://sansh.fr/#website",
       "url": "https://sansh.fr/",
       "name": "SANSH",
-      "inLanguage": "fr"
+      "inLanguage": "fr",
+      "publisher": {
+        "@id": "https://sansh.fr/#organisation"
+      }
     },
     {
       "@type": "Organization",
@@ -34,7 +37,7 @@
       "name": "SANSH",
       "url": "https://sansh.fr/",
       "description": "SANSH, écrivain public dans le Luchonnais : récits de vie, courriers, aide administrative et numérique, ateliers d’écriture. Haute-Garonne, Hautes-Pyrénées et à distance.",
-          "email": "contact@sansh.fr",
+      "email": "contact@sansh.fr",
       "telephone": "+33766344364",
       "image": "https://sansh.fr/assets/sansh-presentation.png",
       "sameAs": [
@@ -52,6 +55,14 @@
         {
           "@type": "AdministrativeArea",
           "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
         }
       ],
       "hasOfferCatalog": {
@@ -61,30 +72,192 @@
           {
             "@type": "Offer",
             "itemOffered": {
-              "@type": "Service",
-              "name": "Écrivain public"
+              "@id": "https://sansh.fr/ecrivain-public/#service"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
-              "@type": "Service",
-              "name": "Accompagnement administratif et numérique"
+              "@id": "https://sansh.fr/recits-de-vie/#service"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
-              "@type": "Service",
-              "name": "Ateliers d’écriture"
+              "@id": "https://sansh.fr/aide-administrative-numerique/#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://sansh.fr/ateliers-ecriture/#service"
             }
           }
         ]
+      },
+      "founder": {
+        "@id": "https://sansh.fr/ugo-ney/#person"
       }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sansh.fr/ugo-ney/#person",
+      "name": "Ugo Ney",
+      "alternateName": "Ney Ugo",
+      "url": "https://sansh.fr/ugo-ney/",
+      "image": "https://sansh.fr/assets/images/ugo-ney.webp",
+      "jobTitle": "Écrivain public",
+      "worksFor": {
+        "@id": "https://sansh.fr/#organisation"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sansh.fr/ecrivain-public/#webpage",
+      "url": "https://sansh.fr/ecrivain-public/",
+      "name": "Écrivain public – Aide à la rédaction de lettres et courriers | SANSH",
+      "description": "Besoin d’aide pour rédiger une lettre, un courrier administratif ou un écrit personnel ? SANSH vous accompagne à Luchon et à distance partout en France.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://sansh.fr/#website"
+      },
+      "publisher": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "mainEntity": {
+        "@id": "https://sansh.fr/ecrivain-public/#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/ecrivain-public/#service",
+      "name": "Écrivain public et aide à la rédaction",
+      "serviceType": "Écrivain public et aide à la rédaction",
+      "url": "https://sansh.fr/ecrivain-public/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/recits-de-vie/#service",
+      "name": "Écriture de récits de vie et de mémoires",
+      "serviceType": "Écriture de récits de vie et de mémoires",
+      "url": "https://sansh.fr/recits-de-vie/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/aide-administrative-numerique/#service",
+      "name": "Aide administrative et numérique",
+      "serviceType": "Aide administrative et numérique",
+      "url": "https://sansh.fr/aide-administrative-numerique/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/ateliers-ecriture/#service",
+      "name": "Ateliers d’écriture",
+      "serviceType": "Ateliers d’écriture",
+      "url": "https://sansh.fr/ateliers-ecriture/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        }
+      ]
     }
   ]
 }
 </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon.png" sizes="192x192">
+  <meta name="robots" content="max-image-preview:large">
 </head>
 <body>
 <header class="site">
@@ -93,14 +266,16 @@
     <a class="logo" href="/">SANSH</a>
     <details class="menu">
       <summary>Menu</summary>
-     <nav aria-label="Navigation principale">
-  <a href="/">Accueil</a>
-  <a href="/#propositions">Ce que je propose</a>
-  <a href="/ecrivain-public/" aria-current="page">Écrivain public</a>
-  <a href="/#numerique">Démarches et numérique</a>
-  <a href="/#ateliers">Ateliers d’écriture</a>
-  <a href="/#contact">Contact</a>
-</nav>
+      <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/prestations/">Ce que je propose</a>
+      <a href="/ecrivain-public/" aria-current="page">Écrivain public</a>
+      <a href="/recits-de-vie/">Récits de vie</a>
+      <a href="/aide-administrative-numerique/">Démarches et numérique</a>
+      <a href="/ateliers-ecriture/">Ateliers d’écriture</a>
+      <a href="/ugo-ney/">À propos</a>
+      <a href="/contact/">Contact</a>
+      </nav>
     </details>
   </div>
 </header>
@@ -108,20 +283,26 @@
 <main>
 
 <section class="view on" id="ecrivain-public">
- <h1>Écrivain public et aide à la rédaction</h1>
+  <h1>Écrivain public et aide à la rédaction</h1>
+
   <p>Vous avez quelque chose à dire, à raconter ou à transmettre, mais les mots ne viennent pas ou le temps manque. J’écris pour vous, ou avec vous, en gardant votre voix.</p>
+
+  
+
   <div class="two">
     <div>
-      <h3>Ce que je peux écrire</h3>
+      <h2>Ce que je peux écrire</h2>
       <ul class="clean">
-        <li>Un récit de vie ou des mémoires</li>
-        <li>Une lettre personnelle, un écrit intime</li>
-        <li>Un courrier délicat</li>
+        <li>Une lettre personnelle ou un écrit intime</li>
+        <li>Un courrier administratif ou une lettre de réclamation</li>
+        <li>Un courrier délicat ou difficile à formuler</li>
+        <li>Un <a href="/recits-de-vie/">récit de vie</a>, une autobiographie ou des mémoires</li>
         <li>Un projet d’écriture : fanzine, recueil, livre</li>
       </ul>
+      <p>Je peux également vous accompagner dans la relecture, la correction et la reformulation de vos textes.</p>
     </div>
     <div>
-      <h3>Comment ça se passe</h3>
+      <h2>Comment ça se passe ?</h2>
       <ul class="clean">
         <li>Un entretien pour comprendre votre besoin</li>
         <li>Un devis gratuit et sans engagement</li>
@@ -130,8 +311,18 @@
       </ul>
     </div>
   </div>
+
+  
+  
+
+  <p>Vous avez également besoin d’aide pour réaliser vos formalités ? Découvrez mon <a href="/aide-administrative-numerique/">accompagnement aux démarches administratives et numériques</a>.</p>
+
+  
+  
+  <p>Dans le Luchonnais, en Haute-Garonne et dans les Hautes-Pyrénées, ou à distance partout en France.</p>
+
   <p class="note">Tarif sur demande, par mail ou par téléphone.</p>
-  <a class="btn" href="/#contact">Demander un devis</a>
+  <a class="btn" href="/contact/">Demander un devis</a>
 </section>
 
 </main>
@@ -141,6 +332,7 @@
     <p>NEY Ugo</p>
     <p>EI SANSH</p>
     <p>SIRET n° 109 641 274 00013</p>
+    <p><a href="/mentions-legales/" style="color:inherit;text-decoration:underline;">Mentions légales</a></p>
   </div>
 </footer>
 
@@ -167,6 +359,6 @@
   </g></g>
 </svg>
 
-<script src="/assets/js/script.js"></script>
+<script src="/assets/js/script.js" defer></script>
 </body>
 </html>

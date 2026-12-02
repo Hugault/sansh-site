@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -46,13 +47,41 @@ jobs:
             cp "$file" publication/
           done
 
-          for dir in assets ecrivain-public aide-administrative-numerique ateliers-ecriture prestations contact mentions-legales; do
+          for dir in assets ecrivain-public aide-administrative-numerique ateliers-ecriture prestations contact mentions-legales recits-de-vie ugo-ney; do
             if [ -d "$dir" ]; then
               cp -R "$dir" publication/
             fi
           done
 
+          for dir in ecrivain-public aide-administrative-numerique ateliers-ecriture prestations contact recits-de-vie ugo-ney mentions-legales; do
+            test -s "publication/$dir/index.html" || exit 1
+          done
+
           find publication -type f
+
+      - name: Versionner les ressources statiques
+        run: |
+          python3 <<'EOF'
+          from pathlib import Path
+          import hashlib
+
+          root = Path("publication")
+
+          for asset in ["assets/css/style.css", "assets/js/script.js"]:
+              version = hashlib.sha256(
+                  (root / asset).read_bytes()
+              ).hexdigest()[:12]
+
+              for page in root.rglob("*.html"):
+                  content = page.read_text()
+                  content = content.replace(
+                      '/' + asset + '"',
+                      '/' + asset + '?v=' + version + '"'
+                  )
+                  page.write_text(content)
+
+              print(asset, version)
+          EOF
 
       - name: Publier SANSH sur OVH
         env:
@@ -75,4 +104,8 @@ jobs:
           curl --fail --silent --show-error https://sansh.fr/ > /dev/null
           curl --fail --silent --show-error https://sansh.fr/robots.txt > /dev/null
           curl --fail --silent --show-error https://sansh.fr/sitemap.xml > /dev/null
+          for page in prestations ecrivain-public recits-de-vie aide-administrative-numerique ateliers-ecriture ugo-ney contact mentions-legales; do
+            curl --fail --silent --show-error "https:""//sansh.fr/$page/" > /dev/null || exit 1
+            echo "OK : $page"
+          done
           echo "SANSH est accessible."
