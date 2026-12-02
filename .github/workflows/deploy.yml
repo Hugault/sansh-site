@@ -46,10 +46,14 @@ jobs:
             cp "$file" publication/
           done
 
-          for dir in assets ecrivain-public aide-administrative-numerique ateliers-ecriture prestations contact mentions-legales; do
+          for dir in assets ecrivain-public aide-administrative-numerique ateliers-ecriture prestations contact mentions-legales recits-de-vie ugo-ney; do
             if [ -d "$dir" ]; then
               cp -R "$dir" publication/
             fi
+          done
+
+          for dir in ecrivain-public aide-administrative-numerique ateliers-ecriture prestations contact recits-de-vie ugo-ney; do
+            test -s "publication/$dir/index.html" || exit 1
           done
 
           find publication -type f
@@ -75,4 +79,8 @@ jobs:
           curl --fail --silent --show-error https://sansh.fr/ > /dev/null
           curl --fail --silent --show-error https://sansh.fr/robots.txt > /dev/null
           curl --fail --silent --show-error https://sansh.fr/sitemap.xml > /dev/null
+          for page in prestations ecrivain-public recits-de-vie aide-administrative-numerique ateliers-ecriture ugo-ney contact; do
+            curl --fail --silent --show-error "https:""//sansh.fr/$page/" > /dev/null || exit 1
+            echo "OK : $page"
+          done
           echo "SANSH est accessible."
