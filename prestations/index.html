@@ -26,7 +26,10 @@
       "@id": "https://sansh.fr/#website",
       "url": "https://sansh.fr/",
       "name": "SANSH",
-      "inLanguage": "fr"
+      "inLanguage": "fr",
+      "publisher": {
+        "@id": "https://sansh.fr/#organisation"
+      }
     },
     {
       "@type": "Organization",
@@ -34,7 +37,7 @@
       "name": "SANSH",
       "url": "https://sansh.fr/",
       "description": "SANSH, écrivain public dans le Luchonnais : récits de vie, courriers, aide administrative et numérique, ateliers d’écriture. Haute-Garonne, Hautes-Pyrénées et à distance.",
-          "email": "contact@sansh.fr",
+      "email": "contact@sansh.fr",
       "telephone": "+33766344364",
       "image": "https://sansh.fr/assets/sansh-presentation.png",
       "sameAs": [
@@ -52,6 +55,14 @@
         {
           "@type": "AdministrativeArea",
           "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
         }
       ],
       "hasOfferCatalog": {
@@ -61,26 +72,182 @@
           {
             "@type": "Offer",
             "itemOffered": {
-              "@type": "Service",
-              "name": "Écrivain public"
+              "@id": "https://sansh.fr/ecrivain-public/#service"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
-              "@type": "Service",
-              "name": "Accompagnement administratif et numérique"
+              "@id": "https://sansh.fr/recits-de-vie/#service"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
-              "@type": "Service",
-              "name": "Ateliers d’écriture"
+              "@id": "https://sansh.fr/aide-administrative-numerique/#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://sansh.fr/ateliers-ecriture/#service"
             }
           }
         ]
+      },
+      "founder": {
+        "@id": "https://sansh.fr/ugo-ney/#person"
       }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sansh.fr/ugo-ney/#person",
+      "name": "Ugo Ney",
+      "alternateName": "Ney Ugo",
+      "url": "https://sansh.fr/ugo-ney/",
+      "image": "https://sansh.fr/assets/images/ugo-ney.webp",
+      "jobTitle": "Écrivain public",
+      "worksFor": {
+        "@id": "https://sansh.fr/#organisation"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://sansh.fr/prestations/#webpage",
+      "url": "https://sansh.fr/prestations/",
+      "name": "Prestations et tarifs d’écrivain public | SANSH",
+      "description": "Découvrez les services d’écriture, de rédaction, d’aide administrative et numérique de SANSH. Accompagnement personnalisé et devis gratuit.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://sansh.fr/#website"
+      },
+      "publisher": {
+        "@id": "https://sansh.fr/#organisation"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/ecrivain-public/#service",
+      "name": "Écrivain public et aide à la rédaction",
+      "serviceType": "Écrivain public et aide à la rédaction",
+      "url": "https://sansh.fr/ecrivain-public/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/recits-de-vie/#service",
+      "name": "Écriture de récits de vie et de mémoires",
+      "serviceType": "Écriture de récits de vie et de mémoires",
+      "url": "https://sansh.fr/recits-de-vie/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/aide-administrative-numerique/#service",
+      "name": "Aide administrative et numérique",
+      "serviceType": "Aide administrative et numérique",
+      "url": "https://sansh.fr/aide-administrative-numerique/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/ateliers-ecriture/#service",
+      "name": "Ateliers d’écriture",
+      "serviceType": "Ateliers d’écriture",
+      "url": "https://sansh.fr/ateliers-ecriture/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        }
+      ]
     }
   ]
 }

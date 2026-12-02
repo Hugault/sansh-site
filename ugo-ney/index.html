@@ -26,7 +26,10 @@
       "@id": "https://sansh.fr/#website",
       "url": "https://sansh.fr/",
       "name": "SANSH",
-      "inLanguage": "fr"
+      "inLanguage": "fr",
+      "publisher": {
+        "@id": "https://sansh.fr/#organisation"
+      }
     },
     {
       "@type": "Organization",
@@ -52,6 +55,14 @@
         {
           "@type": "AdministrativeArea",
           "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
         }
       ],
       "hasOfferCatalog": {
@@ -61,22 +72,25 @@
           {
             "@type": "Offer",
             "itemOffered": {
-              "@type": "Service",
-              "name": "Écrivain public"
+              "@id": "https://sansh.fr/ecrivain-public/#service"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
-              "@type": "Service",
-              "name": "Accompagnement administratif et numérique"
+              "@id": "https://sansh.fr/recits-de-vie/#service"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
-              "@type": "Service",
-              "name": "Ateliers d’écriture"
+              "@id": "https://sansh.fr/aide-administrative-numerique/#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://sansh.fr/ateliers-ecriture/#service"
             }
           }
         ]
@@ -98,6 +112,23 @@
       }
     },
     {
+      "@type": "AboutPage",
+      "@id": "https://sansh.fr/ugo-ney/#webpage",
+      "url": "https://sansh.fr/ugo-ney/",
+      "name": "Ugo Ney – Auteur, écrivain public et fondateur de SANSH",
+      "description": "Découvrez Ugo Ney, auteur du Surlendemain de mes 31 ans, diplômé d’État TISF et fondateur de SANSH dans les Pyrénées.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://sansh.fr/#website"
+      },
+      "publisher": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "mainEntity": {
+        "@id": "https://sansh.fr/ugo-ney/#person"
+      }
+    },
+    {
       "@type": "Book",
       "@id": "https://sansh.fr/ugo-ney/#livre",
       "name": "Le surlendemain de mes 31 ans",
@@ -110,6 +141,130 @@
       "genre": "Poésie",
       "image": "https://sansh.fr/assets/images/le-surlendemain-de-mes-31-ans.webp",
       "sameAs": "https://www.eyrolles.com/Litterature/Livre/le-surlendemain-de-mes-31-ans-9782386482687/"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/ecrivain-public/#service",
+      "name": "Écrivain public et aide à la rédaction",
+      "serviceType": "Écrivain public et aide à la rédaction",
+      "url": "https://sansh.fr/ecrivain-public/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/recits-de-vie/#service",
+      "name": "Écriture de récits de vie et de mémoires",
+      "serviceType": "Écriture de récits de vie et de mémoires",
+      "url": "https://sansh.fr/recits-de-vie/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/aide-administrative-numerique/#service",
+      "name": "Aide administrative et numérique",
+      "serviceType": "Aide administrative et numérique",
+      "url": "https://sansh.fr/aide-administrative-numerique/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sansh.fr/ateliers-ecriture/#service",
+      "name": "Ateliers d’écriture",
+      "serviceType": "Ateliers d’écriture",
+      "url": "https://sansh.fr/ateliers-ecriture/",
+      "provider": {
+        "@id": "https://sansh.fr/#organisation"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bagnères-de-Luchon"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haute-Garonne"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hautes-Pyrénées"
+        },
+        {
+          "@type": "Place",
+          "name": "Comminges"
+        }
+      ]
     }
   ]
 }
