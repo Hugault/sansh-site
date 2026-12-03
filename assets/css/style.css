@@ -583,7 +583,7 @@ main .view .two li {
   /* Supprime les décalages de quelques pixels accumulés
      entre titres, paragraphes et listes sur les pages internes. */
   main > .view > h1,
-  main .view h2:not(.pole h2),
+  main .view h2,
   main .view h3,
   main .view > p:not(.hand),
   main .view .two p,
