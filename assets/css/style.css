@@ -574,3 +574,38 @@ main .view .two li {
   }
 }
 
+/* =========================================
+   SANSH — Texte posé sur les lignes du cahier (ordinateur)
+   Décalages optiques ajustés à partir des captures Safari.
+   L'interlignage reste à 32px ; ni la grille ni le mobile ne changent.
+   ========================================= */
+@media (min-width: 769px) {
+  /* Les paragraphes Courier Prime reposent sur le trait,
+     au lieu de flotter entre deux traits. */
+  main .view > p:not(.hand),
+  main .view .two p,
+  main .view .two li {
+    line-height: var(--u);
+    top: -9px;
+  }
+
+  /* Les grands caractères Anton sont déjà presque posés sur la ligne. */
+  main .view > h1,
+  main .view .two h3 {
+    line-height: var(--u);
+  }
+  main .view h2:not(.pole h2) {
+    line-height: calc(2 * var(--u));
+  }
+
+  main .view > h1 {
+    top: 2px;
+  }
+  main .view h2:not(.pole h2),
+  main .view h3 {
+    top: -1px;
+  }
+  main .view .two {
+    align-items: start;
+  }
+}
