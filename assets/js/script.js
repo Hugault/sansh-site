@@ -297,6 +297,11 @@ if(!standalone && ids.indexOf(h)<0)h="accueil";
   try{
    const response=await fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
    if(!response.ok)throw new Error('Envoi refusé');
+   // Comptabiliser uniquement un message réellement accepté par Formspree.
+   // Ne jamais transmettre de nom, e-mail ou contenu du message à Analytics.
+   if(typeof window.gtag==='function' && window['ga-disable-G-0MS8RBF3ER']!==true){
+    window.gtag('event','generate_lead',{method:'contact_form'});
+   }
    form.reset();status.textContent='Message envoyé ! Merci, à très vite.';
    void form.offsetWidth;form.classList.add('sent');
   }catch(e){status.textContent='Le message n’a pas pu être envoyé. Réessaie ou utilise l’adresse e-mail ci-dessous.'}
@@ -363,4 +368,21 @@ if(!standalone && ids.indexOf(h)<0)h="accueil";
   style.addEventListener("load", loadConsent, { once: true });
   style.addEventListener("error", loadConsent, { once: true });
   document.head.appendChild(style);
+})();
+
+
+/* SANSH — Suivi des clics vers le contact, uniquement après consentement. */
+(function(){
+  document.addEventListener('click',function(event){
+    var target=event.target;
+    if(!(target instanceof Element))return;
+    var link=target.closest('a[href]');
+    if(!link||typeof window.gtag!=='function'||window['ga-disable-G-0MS8RBF3ER']===true)return;
+    var href=link.getAttribute('href')||'';
+    if(href==='/contact/' && window.location.pathname!=='/contact/'){
+      window.gtag('event','contact_page_click',{source_page:window.location.pathname});
+    }else if(href.toLowerCase()==='mailto:contact@sansh.fr'){
+      window.gtag('event','contact_email_click',{source_page:window.location.pathname});
+    }
+  });
 })();
