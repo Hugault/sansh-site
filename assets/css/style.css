@@ -576,19 +576,20 @@ main .view .two li {
 
 /* =========================================
    SANSH — Texte posé sur les lignes du cahier (ordinateur)
-   Grille existante : une ligne tous les 2rem (32px).
-   La version mobile et les illustrations restent intactes.
+   Décalages optiques ajustés à partir des captures Safari.
+   L'interlignage reste à 32px ; ni la grille ni le mobile ne changent.
    ========================================= */
 @media (min-width: 769px) {
-  /* Chaque ligne de texte suit exactement l'espacement des lignes du papier. */
+  /* Les paragraphes Courier Prime reposent sur le trait,
+     au lieu de flotter entre deux traits. */
   main .view > p:not(.hand),
   main .view .two p,
   main .view .two li {
     line-height: var(--u);
+    top: -9px;
   }
 
-  /* Les titres suivent eux aussi la cadence de la trame :
-     une ou deux lignes de cahier selon leur niveau. */
+  /* Les grands caractères Anton sont déjà presque posés sur la ligne. */
   main .view > h1,
   main .view .two h3 {
     line-height: var(--u);
@@ -597,22 +598,13 @@ main .view .two li {
     line-height: calc(2 * var(--u));
   }
 
-  /* Compense la position visuelle des caractères vis-à-vis du trait
-     sans modifier la taille ni l'espacement des lignes du cahier. */
-  main .view > p:not(.hand),
-  main .view .two p,
-  main .view .two li {
-    top: 2px;
-  }
   main .view > h1 {
     top: 2px;
   }
   main .view h2:not(.pole h2),
   main .view h3 {
-    top: 2px;
+    top: -1px;
   }
-
-  /* Les deux colonnes conservent une ligne de départ commune. */
   main .view .two {
     align-items: start;
   }
