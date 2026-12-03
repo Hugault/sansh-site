@@ -298,7 +298,7 @@
 
 <section class="view on" id="ugo-ney">
 
-  <h1>Derrière SANSH, Ugo Ney</h1>
+  <h1>Derrière SANSH, Ugo</h1>
 
   <div class="two">
     <div>
@@ -327,8 +327,11 @@
 
       <p>Aujourd’hui, avec SANSH, je mets également cette pratique de l’écriture au service des histoires et des projets des autres.</p>
 
-      <a class="btn" href="https://www.eyrolles.com/Litterature/Livre/le-surlendemain-de-mes-31-ans-9782386482687/"
-         target="_blank" rel="noopener noreferrer">Découvrir mon recueil</a>
+      <div class="orange-egg-wrap">
+        <span class="orange-egg" aria-hidden="true">🍊</span>
+        <a class="btn" href="https://www.eyrolles.com/Litterature/Livre/le-surlendemain-de-mes-31-ans-9782386482687/"
+           target="_blank" rel="noopener noreferrer">Découvrir mon recueil</a>
+      </div>
     </div>
 
     <div>
@@ -387,6 +390,29 @@
   </g></g>
 </svg>
 
+<script>
+(() => {
+  const button = document.querySelector(".orange-egg-wrap");
+  if (!button || !window.matchMedia("(hover: none)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const start = () => button.classList.add("orange-mobile-roll");
+
+  if (!("IntersectionObserver" in window)) {
+    start();
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      start();
+      observer.disconnect();
+    }
+  }, { threshold: 0.6 });
+
+  observer.observe(button);
+})();
+</script>
 <script src="/assets/js/script.js" defer></script>
 </body>
 </html>

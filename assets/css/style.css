@@ -418,3 +418,159 @@ body:has(#contact.view.on) #sansh-paper-plane{opacity:1;visibility:visible}
   object-fit: fill;
 }
 
+/* =========================================
+   RETOUCHES TYPOGRAPHIQUES SANSH
+   ========================================= */
+
+/* Titres principaux : taille et alignement */
+main > .view > h1 {
+  position: relative;
+  top: 8px;
+  font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+}
+
+/* Sous-titres */
+main .view h2 {
+  position: relative;
+  top: 4px;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+main .view h3 {
+  position: relative;
+  top: 4px;
+  font-size: 1.15rem;
+}
+
+/* Bleu plus doux pour le texte courant */
+:root,
+:root[data-theme="dark"] {
+  --ink: #30245F;
+}
+
+/* Alignement des paragraphes sur le cahier */
+main .view > p,
+main .view .two p,
+main .view .two li {
+  position: relative;
+  top: -6px;
+}
+
+/* Espacement des rubriques de prestations */
+#propositions .two h3 {
+  margin-bottom: var(--u);
+}
+
+/* =========================================
+   EASTER EGG : LA PETITE ORANGE
+   ========================================= */
+
+.orange-egg-wrap {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--u);
+  isolation: isolate;
+}
+
+.orange-egg-wrap .btn {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0;
+}
+
+.orange-egg {
+  position: absolute;
+  right: 0;
+  bottom: .75rem;
+  z-index: 1;
+  font-size: 1.8rem;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-1rem) rotate(0deg);
+}
+
+/* Ordinateur : roulement horizontal */
+@media (hover: hover) and (pointer: fine) {
+  .orange-egg-wrap:hover .orange-egg {
+    animation: sansh-orange-table 4s linear forwards;
+  }
+}
+
+@keyframes sansh-orange-table {
+  0% {
+    opacity: 0;
+    transform: translateX(-1rem) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+    transform: translateX(0) rotate(30deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(1rem) rotate(90deg);
+  }
+  85% {
+    opacity: 1;
+    transform: translateX(16rem) rotate(900deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(19rem) rotate(1080deg);
+  }
+}
+
+/* Mobile : chute et rebonds */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .orange-egg-wrap.orange-mobile-roll .orange-egg {
+    animation: sansh-orange-fall 3.8s ease-in-out forwards;
+  }
+}
+
+@keyframes sansh-orange-fall {
+  0% {
+    opacity: 0;
+    transform: translate(-1rem, 0) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(.5rem, 4rem) rotate(90deg);
+  }
+  43% {
+    opacity: 1;
+    transform: translate(1rem, 2.5rem) rotate(150deg);
+  }
+  57% {
+    opacity: 1;
+    transform: translate(1.5rem, 4rem) rotate(210deg);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(2rem, 3.5rem) rotate(250deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(2.5rem, 4rem) rotate(300deg);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(4rem, 4rem) rotate(480deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(5rem, 4rem) rotate(600deg);
+  }
+}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  .orange-egg {
+    animation: none !important;
+  }
+}
+
