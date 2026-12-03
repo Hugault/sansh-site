@@ -79,3 +79,39 @@
     width: 100%;
   }
 }
+
+/* SANSH : bandeau de consentement plus compact */
+.sansh-consent {
+  width: min(90vw, 26rem);
+  padding: 1rem;
+  box-shadow: 6px 6px 0 #FF6200;
+}
+
+.sansh-consent h2 {
+  font-size: 1.4rem;
+  margin-bottom: .75rem;
+}
+
+.sansh-consent p {
+  font-size: .92rem;
+  line-height: 1.4;
+  margin-bottom: .8rem;
+}
+
+.sansh-consent-actions {
+  gap: .6rem;
+  margin-top: .8rem;
+}
+
+.sansh-consent-actions button {
+  min-height: 2.7rem;
+  padding: .55rem .7rem;
+  font-size: .95rem;
+}
+
+@media (max-width: 480px) {
+  .sansh-consent {
+    width: calc(100vw - 1.5rem);
+    padding: .9rem;
+  }
+}
