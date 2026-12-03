@@ -574,41 +574,46 @@ main .view .two li {
   }
 }
 
-
 /* =========================================
-   SANSH — Alignement typographique ordinateur
-   Les règles mobiles et les éléments illustrés restent inchangés.
+   SANSH — Texte posé sur les lignes du cahier (ordinateur)
+   Grille existante : une ligne tous les 2rem (32px).
+   La version mobile et les illustrations restent intactes.
    ========================================= */
 @media (min-width: 769px) {
-  /* Supprime les décalages de quelques pixels accumulés
-     entre titres, paragraphes et listes sur les pages internes. */
-  main > .view > h1,
-  main .view h2,
-  main .view h3,
-  main .view > p:not(.hand),
-  main .view .two p,
-  main .view .two li {
-    top: 0;
-  }
-
-  /* Une même ligne de départ pour les titres et les textes. */
-  main > .view > h1,
-  main > .view > p:not(.hand),
-  main .view .two h2,
-  main .view .two h3,
-  main .view .two p {
-    text-align: left;
-  }
-
-  /* Les colonnes démarrent à la même hauteur, sans centrage vertical. */
-  main .view .two {
-    align-items: start;
-  }
-
-  /* Garde le rythme des lignes du cahier pour le texte courant. */
+  /* Chaque ligne de texte suit exactement l'espacement des lignes du papier. */
   main .view > p:not(.hand),
   main .view .two p,
   main .view .two li {
     line-height: var(--u);
+  }
+
+  /* Les titres suivent eux aussi la cadence de la trame :
+     une ou deux lignes de cahier selon leur niveau. */
+  main .view > h1,
+  main .view .two h3 {
+    line-height: var(--u);
+  }
+  main .view h2:not(.pole h2) {
+    line-height: calc(2 * var(--u));
+  }
+
+  /* Compense la position visuelle des caractères vis-à-vis du trait
+     sans modifier la taille ni l'espacement des lignes du cahier. */
+  main .view > p:not(.hand),
+  main .view .two p,
+  main .view .two li {
+    top: 2px;
+  }
+  main .view > h1 {
+    top: 2px;
+  }
+  main .view h2:not(.pole h2),
+  main .view h3 {
+    top: 2px;
+  }
+
+  /* Les deux colonnes conservent une ligne de départ commune. */
+  main .view .two {
+    align-items: start;
   }
 }
