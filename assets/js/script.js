@@ -348,3 +348,19 @@ if(!standalone && ids.indexOf(h)<0)h="accueil";
   }
   requestAnimationFrame(animate);
 })();
+
+
+/* SANSH — charge le consentement avant toute mesure d'audience */
+(function () {
+  var style = document.createElement("link");
+  style.rel = "stylesheet";
+  style.href = "/assets/css/analytics-consent.css?v=1";
+  function loadConsent() {
+    var script = document.createElement("script");
+    script.src = "/assets/js/analytics-consent.js?v=1";
+    document.head.appendChild(script);
+  }
+  style.addEventListener("load", loadConsent, { once: true });
+  style.addEventListener("error", loadConsent, { once: true });
+  document.head.appendChild(style);
+})();
